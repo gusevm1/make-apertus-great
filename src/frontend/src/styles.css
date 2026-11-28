@@ -321,7 +321,13 @@ a:hover {
   inset: 0 -6px;
 }
 
-.handle:hover,
+@media (hover: hover) {
+  .handle:hover {
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
 .handle:focus-visible,
 .screen[data-dragging] .handle {
   background: var(--accent);
@@ -574,5 +580,35 @@ a:hover {
   .profile-drawer,
   .profile-drawer[data-shown] {
     transition: none;
+  }
+}
+
+/* A finger needs a bigger grip than a mouse, and something to see. */
+@media (pointer: coarse) {
+  .handle::before {
+    inset: -14px 0;
+  }
+
+  .handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--faint);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (pointer: coarse) and (min-width: 861px) {
+  .handle::before {
+    inset: 0 -14px;
+  }
+
+  .handle::after {
+    width: 5px;
+    height: 40px;
   }
 }
