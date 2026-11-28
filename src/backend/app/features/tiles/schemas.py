@@ -342,6 +342,7 @@ class RegularPaymentsArgs(Args):
         description="Payees as the upcoming payments name them, such as Fitnesspark, Swisscom.",
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class RegularPaymentRow(BaseModel):
@@ -355,6 +356,7 @@ class RegularPaymentsPayload(Payload):
 
     template: Literal["regular_payments"] = "regular_payments"
     rows: list[RegularPaymentRow]
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- pillar_3a: paid in this year against the year's maximum ----------------------------------
@@ -396,6 +398,7 @@ class AccountBalancesArgs(Args):
         min_length=1, max_length=6, description="Account ids, such as ACC-TAX, ACC-RES."
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class AccountRow(BaseModel):
@@ -408,6 +411,7 @@ class AccountRow(BaseModel):
 class AccountBalancesPayload(Payload):
     template: Literal["account_balances"] = "account_balances"
     rows: list[AccountRow]
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- mortgage: the loans, their interest and what runs out next -------------------------------

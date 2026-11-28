@@ -120,8 +120,8 @@ catalogue: |
   - income_and_spending: per month what came in, went out and was left. Args: months (3, 6 or 12).
   - savings_goal: a savings account against its goal. Args: account_id.
   - bill: one upcoming payment with its text. Not a list. Args: payment_id.
-  - regular_payments: named payees paid every month and what one run costs. Args: payees (1 to 8 names), order (optional: largest_first or smallest_first).
-  - account_balances: a few accounts side by side. Args: account_ids (1 to 6), order (optional: largest_first or smallest_first).
+  - regular_payments: named payees paid every month and what one run costs. Args: payees (1 to 8 names), order (optional: largest_first or smallest_first), view (optional: bars or donut).
+  - account_balances: a few accounts side by side. Args: account_ids (1 to 6), order (optional: largest_first or smallest_first), view (optional: bars or donut).
   - net_worth: accounts, securities and pension together. Only with a depot. Args: include_pension (true or false), order (optional: largest_first or smallest_first), view (optional: bars or donut).
   - securities: the depot and its split. Args: order (optional: largest_first or smallest_first), view (optional: bars or donut).
   - pillar_3a: paid into pillar 3a this year against the maximum. No arguments.

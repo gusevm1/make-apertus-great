@@ -893,14 +893,25 @@ function RegularPayments({
   return (
     <>
       <Figure amount={payload.figure_chf} isHero={isHero} isSmall={isSmall} />
-      <div className="kv num">
-        {payload.rows.map((row) => (
-          <div key={row.payee}>
-            <span>{row.payee}</span>
-            <b>{money(row.amount_chf)}</b>
-          </div>
-        ))}
-      </div>
+      {payload.view === "donut" ? (
+        <Donut
+          total={payload.figure_chf}
+          slices={payload.rows.map((row, index) => ({
+            label: row.payee,
+            amount: row.amount_chf,
+            color: DONUT_COLORS[index % DONUT_COLORS.length],
+          }))}
+        />
+      ) : (
+        <div className="kv num">
+          {payload.rows.map((row) => (
+            <div key={row.payee}>
+              <span>{row.payee}</span>
+              <b>{money(row.amount_chf)}</b>
+            </div>
+          ))}
+        </div>
+      )}
       <SourceLink source={payload.source} onSource={onSource} />
     </>
   );
@@ -915,14 +926,25 @@ function AccountBalances({
   return (
     <>
       <Figure amount={payload.figure_chf} isHero={isHero} isSmall={isSmall} />
-      <div className="kv num">
-        {payload.rows.map((row) => (
-          <div key={row.account_id}>
-            <span title={row.purpose ?? undefined}>{row.name}</span>
-            <b>{money(row.balance_chf)}</b>
-          </div>
-        ))}
-      </div>
+      {payload.view === "donut" ? (
+        <Donut
+          total={payload.figure_chf}
+          slices={payload.rows.map((row, index) => ({
+            label: row.name,
+            amount: row.balance_chf,
+            color: DONUT_COLORS[index % DONUT_COLORS.length],
+          }))}
+        />
+      ) : (
+        <div className="kv num">
+          {payload.rows.map((row) => (
+            <div key={row.account_id}>
+              <span title={row.purpose ?? undefined}>{row.name}</span>
+              <b>{money(row.balance_chf)}</b>
+            </div>
+          ))}
+        </div>
+      )}
       <SourceLink source={payload.source} onSource={onSource} />
     </>
   );
