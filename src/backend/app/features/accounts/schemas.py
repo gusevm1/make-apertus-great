@@ -9,6 +9,8 @@ class AccountBalance(BaseModel):
     type: str
     iban: str
     balance_chf: Decimal
+    purpose: str | None
+    savings_goal: str | None
 
 
 class AccountBalances(BaseModel):

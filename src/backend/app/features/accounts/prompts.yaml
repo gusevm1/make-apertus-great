@@ -1,3 +1,4 @@
 list_accounts: >-
-  The customer's own bank accounts with name, type, IBAN and current balance in CHF,
-  and the total over all of them, already added up.
+  The customer's own bank accounts with name, type, IBAN, current balance in CHF, purpose and
+  savings goal, and the total over all of them, already added up. For a question about a goal
+  (a trip, a car, a reserve), use the account whose savings goal names it.

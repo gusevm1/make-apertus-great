@@ -19,6 +19,8 @@ class AccountService:
                 iban=item["iban"],
                 # str first: the API sends floats, and Decimal(9716.33) is not 9716.33
                 balance_chf=Decimal(str(item["current_balance_chf"])),
+                purpose=item.get("purpose"),
+                savings_goal=item.get("savings_goal"),
             )
             for item in data["items"]
         ]
