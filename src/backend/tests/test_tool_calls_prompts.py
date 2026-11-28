@@ -109,6 +109,7 @@ async def test_answer_prompt_names_only_board_changes_that_happened(
 
     assert isinstance(content, str)
     assert ('on my board now: Added "Bills until payday"' in content) is names_change
+    assert ("Nothing on my board changed" in content) is not names_change
 
 
 async def test_answer_prompt_cuts_long_errors(session: AsyncSession) -> None:
@@ -273,3 +274,17 @@ def test_the_server_works_out_last_month_and_last_year() -> None:
 
     assert "last month is 2025-12-01 to 2025-12-31" in str(system["content"])
     assert "last year is 2025-01-01 to 2025-12-31" in str(system["content"])
+
+
+def test_only_failed_tile_changes_skip_the_answer() -> None:
+    from types import SimpleNamespace
+
+    from app.features.tool_calls.service import _is_failed_edit
+
+    failed = SimpleNamespace(tool_name="change_tile", error="no argument view")
+    fixed = SimpleNamespace(tool_name="change_tile", error=None)
+    lookup = SimpleNamespace(tool_name="list_accounts", error="down")
+    assert _is_failed_edit(calls=[failed])
+    assert not _is_failed_edit(calls=[failed, fixed])
+    assert not _is_failed_edit(calls=[lookup])
+    assert not _is_failed_edit(calls=[])
