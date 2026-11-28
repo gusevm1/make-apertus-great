@@ -69,6 +69,8 @@ SILENT_EDITS = BOARD_CHANGES - {"add_tile", "create_board"}
 EDIT_DONE = "Done."
 # Fixed, so a weak answer can neither claim the change nor quote the error meant for the model.
 EDIT_FAILED = "This tile cannot be shown that way, so I left it as it was."
+# The model retried with another change after the asked one failed.
+EDIT_PARTLY = "This tile cannot be shown that way. I changed what it can show instead."
 UNKNOWN_TOOL_ICON = "circle-help"
 TOOL_FAILED = "The tool failed."
 NOT_ALLOWED = "The customer has not allowed this call. Continue without it."
@@ -166,9 +168,10 @@ class ToolCallService:
         if _is_silent_edit(calls=calls):
             model = _decision_model(calls=calls)
             return EDIT_DONE, self._provenance(model=model, started=started, calls=calls)
-        if _is_failed_edit(calls=calls):
+        failed = _failed_edit_answer(calls=calls)
+        if failed is not None:
             model = _decision_model(calls=calls)
-            return EDIT_FAILED, self._provenance(model=model, started=started, calls=calls)
+            return failed, self._provenance(model=model, started=started, calls=calls)
         # Streamed, so the timeout counts the wait per chunk, not the whole answer.
         stream = self.apertus.stream_chat(
             messages=answer_prompt(
@@ -228,12 +231,13 @@ class ToolCallService:
             )
             yield DoneEvent(result=(EDIT_DONE, provenance))
             return
-        if _is_failed_edit(calls=calls):
-            yield TokenEvent(text=EDIT_FAILED)
+        failed = _failed_edit_answer(calls=calls)
+        if failed is not None:
+            yield TokenEvent(text=failed)
             provenance = self._provenance(
                 model=_decision_model(calls=calls), started=started, calls=calls
             )
-            yield DoneEvent(result=(EDIT_FAILED, provenance))
+            yield DoneEvent(result=(failed, provenance))
             return
         stream = self.apertus.stream_chat(
             messages=answer_prompt(
@@ -677,10 +681,14 @@ def _is_silent_edit(calls: list[ToolCall]) -> bool:
     )
 
 
-def _is_failed_edit(calls: list[ToolCall]) -> bool:
-    return bool(calls) and all(
-        call.tool_name == "change_tile" and call.error is not None for call in calls
-    )
+def _failed_edit_answer(calls: list[ToolCall]) -> str | None:
+    """The fixed answer when a turn only changed tiles and a change failed, else None."""
+    if not calls or any(call.tool_name != "change_tile" for call in calls):
+        return None
+    errors = [call.error is not None for call in calls]
+    if all(errors):
+        return EDIT_FAILED
+    return EDIT_PARTLY if any(errors) else None
 
 
 def _decision_model(calls: list[ToolCall]) -> str:

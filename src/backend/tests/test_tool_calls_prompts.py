@@ -279,12 +279,13 @@ def test_the_server_works_out_last_month_and_last_year() -> None:
 def test_only_failed_tile_changes_skip_the_answer() -> None:
     from types import SimpleNamespace
 
-    from app.features.tool_calls.service import _is_failed_edit
+    from app.features.tool_calls.service import EDIT_FAILED, EDIT_PARTLY, _failed_edit_answer
 
     failed = SimpleNamespace(tool_name="change_tile", error="no argument view")
     fixed = SimpleNamespace(tool_name="change_tile", error=None)
     lookup = SimpleNamespace(tool_name="list_accounts", error="down")
-    assert _is_failed_edit(calls=[failed])
-    assert not _is_failed_edit(calls=[failed, fixed])
-    assert not _is_failed_edit(calls=[lookup])
-    assert not _is_failed_edit(calls=[])
+    assert _failed_edit_answer(calls=[failed]) == EDIT_FAILED
+    assert _failed_edit_answer(calls=[failed, fixed]) == EDIT_PARTLY
+    assert _failed_edit_answer(calls=[fixed]) is None
+    assert _failed_edit_answer(calls=[failed, lookup]) is None
+    assert _failed_edit_answer(calls=[]) is None
