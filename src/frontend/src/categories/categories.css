@@ -38,6 +38,41 @@
   letter-spacing: -0.01em;
 }
 
+/* Tabs as an underlined row, like a section switch, not a floating toggle. */
+.cat-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cat-tabs button:hover {
+  color: var(--text);
+}
+
+.cat-tabs button[aria-pressed="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.cat-tab-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .cat-banner {
   display: flex;
   align-items: center;
@@ -383,12 +418,61 @@
 
 .cat-table select {
   font: inherit;
-  padding: 4px 6px;
+  padding: 6px 28px 6px 10px;
+  border: 0;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--canvas)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
   color: var(--text);
   max-width: 100%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cat-table select:hover:not(:disabled) {
+  background-color: var(--soft);
+}
+
+/* Where the browser lets the open list be styled, it matches the page too. */
+@supports (appearance: base-select) {
+  .cat-table select {
+    appearance: base-select;
+  }
+
+  .cat-table select::picker-icon {
+    display: none;
+  }
+
+  .cat-table select::picker(select) {
+    appearance: base-select;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-tile);
+    padding: 4px;
+    margin-top: 4px;
+  }
+
+  .cat-table option {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+
+  .cat-table option:hover,
+  .cat-table option:focus-visible {
+    background: var(--canvas);
+  }
+
+  .cat-table option:checked {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .cat-table option::checkmark {
+    display: none;
+  }
 }
 
 .cat-own {
@@ -412,6 +496,38 @@
   .cat-table th:nth-child(3),
   .cat-table td:nth-child(3) {
     display: none;
+  }
+}
+
+/* On a phone each row is a small card: name and sum, then its necessity below. */
+@media (max-width: 520px) {
+  .cat-table thead {
+    display: none;
+  }
+
+  .cat-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .cat-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .cat-table th,
+  .cat-table td {
+    border-bottom: 0;
+  }
+
+  .cat-table td:nth-child(4) {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .cat-table select {
+    width: 100%;
   }
 }
 
