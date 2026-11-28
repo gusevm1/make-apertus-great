@@ -161,9 +161,9 @@ export function HistoryRow({
     onStep(next);
   }
 
-  // Esc leaves the step, not the whole list.
+  // Esc leaves the open step, not the whole list.
   function cancel(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || step === null) return;
     event.stopPropagation();
     go(null);
   }
@@ -172,11 +172,15 @@ export function HistoryRow({
     const rename = renameOf(draft, conversation.title);
     if (rename.action === "refuse") return setNote("A chat needs a name.");
     if (rename.action === "close") return go(null);
+    if (isBusy) return;
+    setIsBusy(true);
     try {
       await onRename(rename.title);
       go(null);
     } catch {
       setNote("Could not rename this chat.");
+    } finally {
+      setIsBusy(false);
     }
   }
 
@@ -192,7 +196,7 @@ export function HistoryRow({
   }
 
   return (
-    <div className="histrow" data-step={step ?? undefined}>
+    <div className="histrow" data-step={step ?? undefined} onKeyDown={cancel}>
       <div className="histline">
         {step === "rename" ? (
           <input
@@ -208,7 +212,6 @@ export function HistoryRow({
               setDraft(event.target.value);
             }}
             onKeyDown={(event) => {
-              cancel(event);
               if (event.key !== "Enter") return;
               event.preventDefault();
               void save();
@@ -238,7 +241,7 @@ export function HistoryRow({
         </button>
       </div>
       {step === "menu" && (
-        <div className="histactions" onKeyDown={cancel}>
+        <div className="histactions">
           <button type="button" autoFocus onClick={() => go("rename")}>
             Rename
           </button>
@@ -252,7 +255,6 @@ export function HistoryRow({
           className="histactions"
           role="group"
           aria-label="Delete this chat?"
-          onKeyDown={cancel}
         >
           <span>Delete this chat?</span>
           <button
