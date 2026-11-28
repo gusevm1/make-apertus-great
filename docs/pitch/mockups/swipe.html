@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="board.css">
+<style>
+.deck { width: 760px; padding: 36px 40px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.count { font-size: 15px; color: var(--muted); }
+.behind { width: 520px; height: 24px; margin-bottom: -40px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-tile); opacity: .6; transform: scale(.94); }
+.card { width: 640px; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-selected); padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; transform: translateX(-34px) rotate(-3deg); }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.payee { font-size: 20px; font-weight: 700; }
+.cert { font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: var(--canvas); color: var(--muted); }
+.samples { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: var(--muted); }
+.samples li { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.btn { font-size: 16px; font-weight: 600; padding: 12px 20px; border-radius: 12px; background: var(--surface); box-shadow: var(--ring-button); color: var(--text); }
+.btn.on { background: var(--accent); color: #fff; box-shadow: none; }
+.pen { width: 46px; height: 46px; border-radius: 12px; background: var(--surface); box-shadow: var(--ring-button); display: grid; place-items: center; color: var(--muted); }
+</style></head>
+<body><div class="deck">
+  <div class="count">drag the card or press ← / →</div>
+  <div class="behind"></div>
+  <div class="card">
+    <div class="head"><span class="payee">Brockenhaus</span><span class="cert">Fairly sure</span></div>
+    <div class="sub">11 bookings · decides future bookings of this payee too</div>
+    <ul class="samples num">
+      <li><span>25.08.2025</span><span>Kartenzahlung Debit Mastercard 25.08.2025 BROCKENHAUS WINTERTHUR</span><span>CHF 46.86</span></li>
+      <li><span>15.12.2024</span><span>Kartenzahlung Debit Mastercard 15.12.2024 BROCKENHAUS WINTERTHUR</span><span>CHF 40.60</span></li>
+      <li><span>14.09.2024</span><span>Kartenzahlung Debit Mastercard 14.09.2024 BROCKENHAUS WINTERTHUR</span><span>CHF 41.06</span></li>
+    </ul>
+  </div>
+  <div class="actions">
+    <span class="btn on">← Shopping (Apertus)</span>
+    <span class="pen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+    <span class="btn">Groceries →</span>
+  </div>
+</div></body></html>

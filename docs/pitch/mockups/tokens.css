@@ -1,0 +1,78 @@
+/* Design tokens of the TrustRoom boards (docs/reference/boards). */
+:root {
+  /* Palette */
+  --ink: #0b1e2a;
+  --ink-hover: #13303f;
+  --text: #12202a;
+  --muted: #5b6870;
+  --faint: #9aa5ab;
+  --line: rgb(11 30 42 / 0.08);
+  --line-soft: #eef1f1;
+  --line-strong: #e3e7e8;
+  --canvas: #f4f6f6;
+  --surface: #ffffff;
+  --switch: #eceff0;
+  --accent: #2e6b66;
+  --deep: #245652;
+  --soft: #e7f0ef;
+  --mint: #8fd6cc;
+  --note: #f5faf9;
+  --drop: #b8c1c4;
+
+  /* On the dark hero tile */
+  --hero-title: #c5d2d8;
+  --hero-muted: #9fb2ba;
+  --hero-soft: #a9bcc4;
+  --hero-chip: rgb(255 255 255 / 0.09);
+  --hero-track: rgb(255 255 255 / 0.12);
+  --hero-line: rgb(255 255 255 / 0.1);
+
+  /* Charts: the parts of a split, the quiet bars */
+  --part-1: #8fd6cc;
+  --part-2: #3f8b84;
+  --part-3: #a9cbc6;
+  --part-4: #2e6b66;
+  --part-5: #c5d2d8;
+  --bar-quiet: #d9e7e5;
+
+  /* Pills and states */
+  --warn-bg: #fdf1dc;
+  --warn: #7d4500;
+  --late: #d98a1f;
+  --bad-bg: #fdeceb;
+  --bad: #a1211a;
+  --ok-bg: #eef7f1;
+  --ok: #17613a;
+
+  /* Shadows */
+  --shadow-tile:
+    0 0 0 1px rgb(11 30 42 / 0.05), 0 1px 2px rgb(11 30 42 / 0.04),
+    0 12px 32px -16px rgb(11 30 42 / 0.12);
+  --shadow-hero: 0 24px 44px -26px rgb(11 30 42 / 0.6);
+  --shadow-selected:
+    0 0 0 2px var(--accent), 0 18px 40px -20px rgb(46 107 102 / 0.5);
+  --shadow-toolbar:
+    0 0 0 1px rgb(11 30 42 / 0.08), 0 10px 24px -8px rgb(11 30 42 / 0.28);
+  --shadow-dock:
+    0 0 0 1px rgb(11 30 42 / 0.05), 0 10px 28px -14px rgb(11 30 42 / 0.22);
+  --shadow-switch:
+    0 1px 2px rgb(11 30 42 / 0.1), 0 0 0 1px rgb(11 30 42 / 0.04);
+  --shadow-compose:
+    0 0 0 1px rgb(11 30 42 / 0.1), 0 24px 48px -24px rgb(11 30 42 / 0.3);
+  --shadow-idea:
+    0 0 0 1px rgb(11 30 42 / 0.05), 0 1px 2px rgb(11 30 42 / 0.04),
+    0 12px 32px -18px rgb(11 30 42 / 0.14);
+  --shadow-idea-hover:
+    0 0 0 1px rgb(46 107 102 / 0.4), 0 14px 34px -18px rgb(46 107 102 / 0.4);
+  --ring-button: inset 0 0 0 1px rgb(11 30 42 / 0.16);
+  --ring-note: inset 0 0 0 1px rgb(46 107 102 / 0.2);
+  --backdrop: rgb(11 30 42 / 0.32);
+
+  /* Shape and type */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --font-family:
+    "Geist Variable", Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --top-height: 64px;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, sans-serif; width: 1440px; height: 900px; display: flex; background: #f2f3f3; color: #12202a; -webkit-font-smoothing: antialiased; }
+.side { width: 270px; background: #0d1f2b; color: #fff; padding: 26px 14px; display: flex; flex-direction: column; gap: 6px; }
+.logo { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; padding: 0 16px 34px; }
+.cust { font-size: 13px; padding: 0 6px 30px; color: #cfd8dc; }
+.nav { font-size: 16px; padding: 13px 16px; border-radius: 8px; display: flex; gap: 14px; align-items: center; color: #e6ecee; }
+.nav.on { background: #173141; box-shadow: inset 3px 0 0 #2e6b66; }
+.nav i { width: 18px; height: 18px; border: 1.6px solid #9fb2ba; border-radius: 4px; display: block; }
+.main { flex: 1; display: flex; flex-direction: column; }
+.top { height: 86px; background: #fff; border-bottom: 1px solid #e3e7e8; display: flex; align-items: center; padding: 0 38px; gap: 20px; }
+.search { width: 380px; height: 42px; border: 1px solid #cdd3d6; border-radius: 6px; padding: 0 14px; display: flex; align-items: center; color: #6b767c; font-size: 15px; }
+.top .sp { flex: 1; }
+.top span.t { font-size: 14px; color: #2e4a55; padding: 0 16px; }
+.top span.out { color: #b3261e; }
+.content { padding: 38px; display: flex; flex-direction: column; gap: 22px; }
+h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
+.hi { font-size: 16px; margin-top: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgb(0 0 0 / .05); display: flex; flex-direction: column; gap: 10px; }
+.card h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.big { font-size: 34px; font-weight: 700; }
+.muted { color: #5b6870; font-size: 14px; }
+.row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #edf0f1; font-size: 15px; }
+.row:last-child { border-bottom: 0; }
+.row b { font-weight: 600; }
+.row a { color: #2e6b66; text-decoration: underline; }
+.pos { color: #17613a; }
+.btn { border: 1.5px solid #2e6b66; color: #2e6b66; border-radius: 6px; padding: 9px 18px; font-weight: 600; font-size: 15px; align-self: flex-start; }
+.span2 { grid-column: span 2; }
+</style></head>
+<body>
+<div class="side">
+  <div class="logo">ti&amp;m</div>
+  <div class="cust">CUST-003</div>
+  <div class="nav on"><i></i>Dashboard</div>
+  <div class="nav"><i></i>Accounts</div>
+  <div class="nav"><i></i>Payments</div>
+  <div class="nav"><i></i>Investments</div>
+  <div class="nav"><i></i>Cards</div>
+  <div class="nav"><i></i>Loans</div>
+  <div class="nav"><i></i>Settings</div>
+</div>
+<div class="main">
+  <div class="top"><div class="search">Search</div><div class="sp"></div><span class="t">Messages</span><span class="t">Notifications</span><span class="t">Settings</span><span class="t out">Log out</span></div>
+  <div class="content">
+    <div><h1>Dashboard</h1><div class="hi">Good morning Daniela Rüegg</div></div>
+    <div class="grid">
+      <div class="card"><h2>Total assets</h2><div class="big">CHF 6'829.91</div><div class="muted">per 26 Nov 2026</div></div>
+      <div class="card"><h2>Your personal contact</h2><div style="font-size:18px;font-weight:600">Digitale Beratung (kein persönlicher Berater)</div><div class="muted">+41 52 555 00 20</div><div class="btn">Send message</div></div>
+      <div class="card"><h2>Account balances</h2>
+        <div class="row"><a>Privatkonto</a><b>CHF 3'075.16</b></div>
+        <div class="row"><a>Sparkonto Notgroschen</a><b>CHF 284.25</b></div>
+        <div class="row"><a>Jugendsparkonto Lina</a><b>CHF 3'470.50</b></div>
+      </div>
+      <div class="card"><h2>Pending payments</h2>
+        <div class="row"><span>Stadtwerk Winterthur</span><b>CHF 137.70</b></div>
+        <div class="row"><span>Sunrise GmbH</span><b>CHF 39.90</b></div>
+        <div class="row"><span>Lebara Schweiz</span><b>CHF 19.90</b></div>
+      </div>
+      <div class="card span2"><h2>Recent account movements</h2>
+        <div class="row"><span>Lidl</span><b>-CHF 48.51</b></div>
+        <div class="row"><span>Denner</span><b>-CHF 27.65</b></div>
+        <div class="row"><span>Apotheke Lindenplatz AG</span><b class="pos">CHF +3'002.12</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
