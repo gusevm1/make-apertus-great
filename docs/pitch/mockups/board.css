@@ -42,3 +42,30 @@ body { font-family: Geist, system-ui, sans-serif; color: var(--text); -webkit-fo
 .track { height: 7px; border-radius: 99px; background: var(--line-strong); overflow: hidden; display: flex; gap: 4px; }
 .track span { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
 .hero .track { background: transparent; }
+
+/* Light-tile chart: income dark, spending quiet, what was left under each month */
+.chart { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; height: 120px; border-bottom: 1px solid var(--line-strong); margin-top: 6px; }
+.chart div { display: flex; justify-content: center; align-items: end; gap: 5px; height: 100%; }
+.chart i { display: block; width: 17px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.chart i + i { background: var(--bar-quiet); }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 13px; color: var(--muted); }
+.months b { display: block; color: var(--text); font-weight: 600; margin-top: 2px; }
+.months b.neg { color: var(--bad); }
+.legend { font-size: 13px; color: var(--muted); }
+.legend span { margin-right: 14px; }
+.legend span::before { content: "● "; color: var(--accent); }
+.legend span + span::before { color: var(--bar-quiet); }
+
+/* Bill list on a light tile */
+.bills { display: flex; flex-direction: column; }
+.bills div { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.bills .d { color: var(--muted); }
+.bills em { font-style: normal; color: var(--muted); }
+.bills .pill { font-size: 11px; padding: 2px 9px; margin-left: 4px; }
+.bills b { font-weight: 600; }
+
+/* Compact for the slide: tighter tiles, lower charts, no navigation links */
+.stack { gap: 14px; }
+.tile { padding: 20px 22px; gap: 10px; }
+.chart { height: 88px; }
+.link { display: none; }

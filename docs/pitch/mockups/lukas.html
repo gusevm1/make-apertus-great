@@ -1,20 +1,31 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="board.css"></head>
 <body><div class="stack">
-  <div class="tile hero">
-    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span><span class="grow">What you own</span></div>
-    <div class="amount num"><small>CHF</small><b>131'212.64</b></div>
-    <div class="track" style="margin-top:6px"><span style="width:44.7%;background:var(--mint)"></span><span style="width:55.3%;background:var(--part-2)"></span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div><div style="font-size:14px;color:var(--hero-muted)"><span style="color:var(--mint)">●</span> Accounts</div><b class="num" style="font-size:21px">58'699.68</b></div>
-      <div><div style="font-size:14px;color:var(--hero-muted)"><span style="color:var(--part-2)">●</span> Securities</div><b class="num" style="font-size:21px">72'512.96</b></div>
+  <div class="tile">
+    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V12M12 20V6M18 20v-9"/></svg></span><span class="grow">Cash flow</span><span class="pill">May to October</span></div>
+    <div class="amount num"><small>CHF</small><b>-199.61</b></div>
+    <div class="sub">Left a month on average, after spending.</div>
+    <div class="chart">
+      <div><i style="height:68%"></i><i style="height:90%"></i></div>
+      <div><i style="height:64%"></i><i style="height:52%"></i></div>
+      <div><i style="height:64%"></i><i style="height:55%"></i></div>
+      <div><i style="height:67%"></i><i style="height:40%"></i></div>
+      <div><i style="height:65%"></i><i style="height:100%"></i></div>
+      <div><i style="height:65%"></i><i style="height:62%"></i></div>
     </div>
-    <span class="link">4 accounts and 1 depot, without pillar 3a</span>
+    <div class="months num"><span>May<b class="neg">-3'785</b></span><span>Jun<b>1'857</b></span><span>Jul<b>1'511</b></span><span>Aug<b>4'609</b></span><span>Sep<b class="neg">-6'058</b></span><span>Oct<b>669</b></span></div>
+    <div class="legend"><span>Income</span><span>Spending</span></div>
+    <span class="link">561 bookings, May to October</span>
   </div>
   <div class="tile">
-    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="grow">Credit card bill</span><span class="pill">provisional</span></div>
-    <div class="amount num"><small>CHF</small><b>3'301.74</b></div>
-    <div class="sub">Visa Gold, November: 38 purchases. Due on 21.12.</div>
-    <span class="link">38 purchases in November</span>
+    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="grow">Bills due soon</span></div>
+    <div class="amount num"><small>CHF</small><b>8'302.59</b></div>
+    <div class="bills num">
+      <div><span class="d">27.11.</span><span>Wohnbau Sihlfeld <em>rent for December</em></span><b>2'800.00</b></div>
+      <div><span class="d">07.12.</span><span>Depot 0418-2210.01 <em>savings plan</em></span><b>600.00</b></div>
+      <div><span class="d">10.12.</span><span>Ferienwohnungen Engadin <em>deposit</em></span><b>600.00</b></div>
+      <div><span class="d">21.12.</span><span>Visa Gold <span class="pill">provisional</span></span><b>3'301.74</b></div>
+    </div>
+    <span class="link">All 10 payments</span>
   </div>
 </div></body></html>

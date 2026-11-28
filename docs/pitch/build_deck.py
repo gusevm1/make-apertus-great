@@ -196,8 +196,9 @@ for index, (file, name) in enumerate(tiles):
         pic.crop_bottom = 1 - ratio
         pic.height = Inches(4.35)
 notes(s, "0:30. Enter the TrustRoom and the board is already built. Daniela: what is left before payday, "
-         "and the child support that hasn't come. Lukas: what he owns and his card bill. Jana: what is left "
-         "each month and her emergency fund. Marco: his mortgage and the 15 December deadline. Apertus picked "
+         "and the child support that hasn't come. Lukas: where his money goes each month and the bills due "
+         "soon. Jana: her bills and her emergency fund. Marco: his mortgage, the 15 December deadline, and what "
+         "is left each month. Apertus picked "
          "these from the payment history. The server computed every figure.")
 
 # 7 Demo
@@ -234,7 +235,7 @@ notes(s, "0:30. Some bookings Apertus can't be sure of. Daniela's 11 bookings at
 
 # 9 Takeaways
 s = new(9, True, "What we learned")
-title(s, "WHAT APERTUS CAN DO", size=50)
+title(s, "APERTUS AT HEART", size=50)
 takeaways = [("01", "Plan, then act", "A 70B thinking model plans. A 70B model calls the tools, step by step, "
                                       "until every figure comes from the banking API."),
              ("02", "Listen", "Speech input runs on Apertus too. Customers who can't type, or would "

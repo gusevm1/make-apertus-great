@@ -14,7 +14,7 @@ App screens are HTML mockups built with the app's own tokens, rendered to PNG.
 | 6 | resolution | THE BOARD IS READY WHEN THEY ARRIVE. | parallel items, 4 | four hero tiles, same order as slide 4 | 0:30 |
 | 7 | proof | DEMO. | statement | huge word, two cues | 2:30 |
 | 8 | proof | SWIPE WHERE APERTUS IS UNSURE. | contrast | swipe card mockup + three lines | 0:30 |
-| 9 | synthesis | WHAT APERTUS CAN DO. | set of 3 | 01 / 02 / 03 with a short line each | 0:50 |
+| 9 | synthesis | APERTUS AT HEART. | set of 3 | 01 / 02 / 03 with a short line each | 0:50 |
 | 10 | closing | YOUR MONEY. YOUR QUESTIONS. | statement | title, link, team | 0:10 |
 
 Persona order on 4 and 6: Daniela, Lukas, Jana, Marco.

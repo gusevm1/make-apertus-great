@@ -1,29 +1,16 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><link rel="stylesheet" href="board.css">
-<style>
-.bars { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; height: 130px; border-bottom: 1px solid var(--hero-line); margin-top: 8px; }
-.bars div { display: flex; justify-content: center; align-items: end; gap: 5px; height: 100%; }
-.bars i { display: block; width: 16px; border-radius: 4px 4px 0 0; }
-.bars i:first-child { background: var(--mint); }
-.bars i:last-child { background: #5d6b72; }
-.months { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 13px; color: var(--hero-muted); }
-.months b { display: block; color: #fff; font-weight: 600; margin-top: 2px; }
-</style></head>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="board.css"></head>
 <body><div class="stack">
-  <div class="tile hero">
-    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V12M12 20V6M18 20v-9"/></svg></span><span class="grow">What is left at month's end</span><span class="pill">May to October</span></div>
-    <div class="amount num"><small>CHF</small><b>250.82</b></div>
-    <div class="sub">Left a month on average, after spending.</div>
-    <div class="bars">
-      <div><i style="height:76%"></i><i style="height:76%"></i></div>
-      <div><i style="height:76%"></i><i style="height:82%"></i></div>
-      <div><i style="height:76%"></i><i style="height:60%"></i></div>
-      <div><i style="height:76%"></i><i style="height:76%"></i></div>
-      <div><i style="height:76%"></i><i style="height:52%"></i></div>
-      <div><i style="height:76%"></i><i style="height:80%"></i></div>
+  <div class="tile">
+    <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="grow">Bills</span></div>
+    <div class="amount num"><small>CHF</small><b>3'155.45</b></div>
+    <div class="bills num">
+      <div><span class="d">27.11.</span><span>Immobilien Aareblick <em>rent for December</em></span><b>1'390.00</b></div>
+      <div><span class="d">30.11.</span><span>Steuerverwaltung des Kantons Bern <span class="pill">provisional</span></span><b>1'180.00</b></div>
+      <div><span class="d">01.12.</span><span>Activ Fitness <em>Abo</em></span><b>79.00</b></div>
+      <div><span class="d">23.12.</span><span>KPT Krankenkasse <em>premium for January</em></span><b>421.60</b></div>
     </div>
-    <div class="months num"><span>May<b>-3</b></span><span>Jun<b>-343</b></span><span>Jul<b>778</b></span><span>Aug<b>28</b></span><span>Sep<b>1'299</b></span><span>Oct<b>-255</b></span></div>
-    <span class="link">444 bookings, May to October</span>
+    <span class="link">All 6 payments</span>
   </div>
   <div class="tile">
     <div class="t-head"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="grow">Emergency fund</span></div>
