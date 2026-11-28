@@ -97,3 +97,11 @@
   color: var(--color-primary);
   padding: 6px;
 }
+
+@media (max-width: 760px) {
+  .panel {
+    inset: var(--header-height) 0 0;
+    width: auto;
+    border-radius: 0;
+  }
+}

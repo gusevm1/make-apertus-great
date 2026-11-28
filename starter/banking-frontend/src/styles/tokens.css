@@ -38,3 +38,9 @@
   --grid-gap: 24px;
   --font-family: "Inter", system-ui, sans-serif;
 }
+
+@media (max-width: 760px) {
+  :root {
+    --content-padding: 16px;
+  }
+}

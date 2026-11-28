@@ -78,3 +78,36 @@
   cursor: default;
   opacity: 0.4;
 }
+
+@media (max-width: 760px) {
+  .header {
+    padding: 0;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .actions {
+    flex: 1;
+  }
+
+  .action {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+
+  /* Icons only on a phone; the label stays for screen readers. */
+  .action > span:not(.badge) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .badge {
+    top: 22px;
+  }
+}
