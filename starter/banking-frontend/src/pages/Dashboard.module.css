@@ -147,3 +147,19 @@
 .mutationError {
   margin-bottom: 16px;
 }
+
+@media (max-width: 760px) {
+  /* The menu spans the page header instead of starting at the chevron near the right edge. */
+  .switcher {
+    position: static;
+  }
+
+  .menu {
+    right: 0;
+    min-width: 0;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}

@@ -8,7 +8,7 @@ import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 
 export function AppShell() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => matchMedia("(max-width: 760px)").matches);
   const reset = useResetDemoData();
   const { pathname } = useLocation();
   const flush = matchPage(pathname)?.page.id === "trustroom";

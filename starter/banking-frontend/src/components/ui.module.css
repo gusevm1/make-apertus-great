@@ -86,3 +86,11 @@
   background: #fdf0ef;
   color: var(--color-error);
 }
+
+@media (max-width: 760px) {
+  .pageHeader {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}

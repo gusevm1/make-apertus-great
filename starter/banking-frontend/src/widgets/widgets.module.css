@@ -123,3 +123,20 @@
   margin: 4px 0 20px;
   color: var(--color-text-muted);
 }
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* WidgetTile places tiles with inline grid positions; a phone stacks them. */
+  .tile {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  /* Drop cells need drag and drop, which touch screens don't fire. */
+  .emptyCell {
+    display: none;
+  }
+}
