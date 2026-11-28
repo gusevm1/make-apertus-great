@@ -194,6 +194,7 @@ export interface NetWorthPayload extends PayloadBase {
   template: "net_worth";
   parts: WorthPart[];
   includes_pension: boolean;
+  view: "bars" | "donut";
 }
 
 export interface SpendingMonth {
@@ -232,6 +233,7 @@ export interface SecuritiesPayload extends PayloadBase {
   invested_chf: number;
   allocation: AllocationPart[];
   positions: number;
+  view: "bars" | "donut";
 }
 
 export interface RegularPaymentRow {
@@ -243,6 +245,7 @@ export interface RegularPaymentRow {
 export interface RegularPaymentsPayload extends PayloadBase {
   template: "regular_payments";
   rows: RegularPaymentRow[];
+  view: "bars" | "donut";
 }
 
 export interface PlannedTransfer {
@@ -271,6 +274,7 @@ export interface AccountRow {
 export interface AccountBalancesPayload extends PayloadBase {
   template: "account_balances";
   rows: AccountRow[];
+  view: "bars" | "donut";
 }
 
 export interface Tranche {

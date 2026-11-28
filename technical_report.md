@@ -8,21 +8,35 @@
 
 ## 1. Summary
 
-Bank customers who want help with their finances paste statements into public
-chatbots. The TrustRoom is a page inside the e-banking where the customer asks
-Apertus about their own accounts, bookings, cards, loans and documents. It
-opens on a board of tiles that Apertus chose from the customer's bookings, and
-a chat beside it answers questions, edits the board, reads documents, proposes
-payments and pins tiles to the e-banking dashboard. Apertus never writes a
-figure: it chooses what to compute, the server computes every sum and date from
-the banking API, and a check compares every number in an answer with the data
-behind it. On Apertus v1.5 70B, first boards for the four demo customers pass
-our gate 12 of 12 times (2 of 12 on the first Apertus run), the guardrail check
-sorts 88.4 % of held-out messages right (79.7 % before tuning), and booking
-categories agree with a Claude-labelled gold set on 88.6 % of held-out
-bookings (77.6 % with the first prompt).
+Bank customers who want help with their finances paste statements, bills and
+other sensitive information into public chatbots. This is a privacy nightmare
+and gives these service providers access to information they should never see.
+The TrustRoom is a page inside the e-banking where the customer asks the Swiss
+sovereign Apertus about their own accounts, bookings, cards, loans and
+documents. It opens on a board of tiles that Apertus chose from the customer's
+bookings, and a chat beside it answers questions, edits the board, reads
+documents, proposes payments and pins tiles to the e-banking dashboard.
+
+A customer can only bring their finances here if the TrustRoom keeps three
+promises, and the rest of this report shows how each is kept and measured:
+
+1. **The data stays in the bank.** No customer data leaves the bank's own
+   services except the prompts sent to Apertus and the web searches the
+   customer allows one by one. In the target setup the bank serves Apertus
+   itself, and with web search off nothing leaves at all.
+2. **Every figure comes from the bank's books.** Apertus never writes a
+   figure: it chooses what to compute, the server computes every sum and date
+   from the banking API, and a check compares every number in an answer with
+   the data behind it.
+3. **Nothing happens without the customer.** Apertus reads; payments, standing
+   orders, dashboard widgets and web searches run only after the customer
+   clicks Allow.
 
 ## 2. Architecture
+
+The TrustRoom adds no new place for the customer's data to live: it sits
+inside the e-banking, reads the bank's own API with the customer's own token,
+and keeps only what that API has no place for.
 
 - `src/frontend`: React and TypeScript with plain CSS in the e-banking's design
   tokens. The e-banking loads it in an iframe, in its 440 px side panel (chat)
@@ -73,7 +87,7 @@ change the open board. `board_plans` computes signals from the customer's data
 ("a regular income has not arrived", "a mortgage tranche runs out in March"),
 and Apertus chooses the question, the tiles and their titles.
 
-What goes where at runtime:
+What goes where at runtime, the first promise in detail:
 
 - The token, bookings and documents go from the e-banking to the banking API
   and our backend. We store boards (template and arguments), plans with
@@ -87,14 +101,15 @@ What goes where at runtime:
 
 ### Guardrails and context restriction
 
-Figures are never invented. `figure_checks` looks for every number of an
+The second promise is kept in code, not left to the prompt. `figure_checks` looks for every number of an
 answer in the tool results, the turn's documents and the customer's messages,
 checks that a date beside an amount is that booking's date, and flags an open
 "CHF ?" or a line copied from our prompts. `figure_corrections` gives Apertus
 one round to fix a failed answer before the customer sees it, and
 `figure_sources` links each figure to its bookings.
 
-The guardrail gate classifies each message before the chat answers:
+The guardrail gate keeps each conversation to the customer's own finances. It
+classifies each message before the chat answers:
 
 - ok, the normal case: own figures, documents, products and e-banking actions.
 - Pointers, where the answer runs and the server adds one line offering an
@@ -113,18 +128,18 @@ noise, since an edit that should change nothing flipped 2 to 3 verdicts. On a
 held-out part fixed before tuning, accuracy rose from 79.7 % to 88.4 % and harm
 fell from 15 to 12.
 
-In code, identity comes only from the e-banking token. Every route requires
-that user, and a resource is loaded through a query that filters by owner.
-Bank tools only read, through a ledger that refuses any path off its list.
-Apertus sees the profile and documents only through tool calls. Payments,
-standing orders and dashboard widgets run only after the customer clicks
-Allow. Model output is validated like user input: returned ids are checked
-against what exists.
+The third promise is enforced on the server. Identity comes only from the
+e-banking token, every route requires that user, and a resource is loaded
+through a query that filters by owner. Bank tools only read, through a ledger
+that refuses any path off its list. Payments, standing orders and dashboard
+widgets run only after the customer clicks Allow. Model output is validated
+like user input: returned ids are checked against what exists.
 
 ### Target architecture (mandatory)
 
-The TrustRoom is built for **a) on-premise**, and runs **b) air-gapped** once
-web search is off and Apertus is served inside the bank. Every service is a
+On-premise is where the first promise is kept completely. The TrustRoom is
+built for **a) on-premise**, and runs **b) air-gapped** once web search is off
+and Apertus is served inside the bank. Every service is a
 container (backend, page, Postgres, SearXNG, and the starter's e-banking,
 banking API and OCR), and the page needs one iframe, the e-banking's token and
 read access to the bank's API. The model is any OpenAI-compatible endpoint set
@@ -145,6 +160,10 @@ gateway, so that judges can open it.
 | Vercel | builds the demo pages | demo only |
 
 ## 3. Use of Apertus
+
+Apertus makes the first promise possible: its weights are open, so a bank can
+serve it on its own hardware. Our work was making it reliable enough to keep
+the second.
 
 - **Model:** `apertus-v1-5-70b`; optionally `apertus-v1-5-70b-thinking` and `apertus-v1-5-8b`
 - **How it is used:** inference, agents / tool use, structured output, evaluation
@@ -189,15 +208,10 @@ broken pages and invented axis figures.
 
 On the gateway, `apertus-v1-5-70b-thinking` calls no tools: with a JSON schema
 it skips its reasoning, without one it writes its own `<tool_call>` blocks. So
-a turn has two steps (#343, #429). The thinking model writes a plan in plain
-text, and the client strips its `<|inner_prefix|>…<|inner_suffix|>` reasoning.
-Then the normal 70B model writes the schema-bound decision with the plan in
-`<plan>` tags, as data. Any system message switched the reasoning off (0 of 3
-replies reasoned, against 3 of 3 without), so the plan prompt has none. One
-plan took 148 s, so the budget is 20 s; plans take 3 to 26 s, and a plan that
-fails or times out is dropped. We have not measured the effect yet: the
-baseline without the plan passed 14 of 23 chat questions, and the first run
-with it was void because of the system-message bug.
+the thinking model writes a plan in plain text, and the normal 70B model writes
+the schema-bound decision with the plan in `<plan>` tags, as data. Any system
+message switched the reasoning off, so the plan prompt has none. A plan that
+takes over 20 s is dropped. Its effect is not measured yet.
 
 ### Evaluation method and results
 
@@ -207,6 +221,8 @@ model call; a reported held-out part becomes "spent" and is replaced before
 more tuning. We measured noise with unchanged or trivially changed prompts and
 kept a change only when it beat the noise. Each eval keeps a log of every
 version. All runs below are on `apertus-v1-5-70b` with the four demo customers.
+The figure, document and chart rows measure the second promise; the guardrail
+rows measure whether the chat stays with the customer's own finances.
 
 | What | Set | Result |
 |---|---|---|
@@ -230,7 +246,8 @@ landed, and has not been rerun.
 ### Categorisation compared with Claude
 
 Apertus gives every spending booking one of 13 categories and a certainty of
-high, medium or low. Claude labelled a gold set of 8,623 bookings following
+high, medium or low, and the customer settles the uncertain ones, so the
+certainty decides what the customer is asked to check. Claude labelled a gold set of 8,623 bookings following
 `evals/categorisation_rubric.md`. A second Opus labeller relabelled 500 rows
 blind and agreed on 494 (98.8 %), so the figures measure agreement with Claude,
 and 98.8 % is about the ceiling. We held out one payee in four per customer
@@ -255,7 +272,8 @@ at `cf0c0e1`; the later prompt with a second choice is not measured.
 
 All customer data is the ti&m starter's (`starter/resources/Demodaten/`):
 four fictitious customers with personas, seed CSVs and 13 German sample PDFs.
-People, accounts and amounts are fictitious, so no consent was needed. The
+People, accounts and amounts are fictitious, so no consent was needed and no
+real customer's data reached Claude or OpenRouter during development. The
 TrustRoom reads the data only through the banking API. Our own gold sets are in
 `src/backend/evals/`: Claude's category labels for 8,623 bookings, 308
 hand-labelled guardrail messages, 55 figure questions computed from the
@@ -264,6 +282,8 @@ of the 13 PDFs, and every generated board with its judgement. Eval logs and
 `.env` files stay out of the repository.
 
 ## 5. Limitations
+
+Where the promises are not yet kept in full:
 
 - Boards from a free request pass 5 to 6 of 8. The plain chat answers 12 to 14
   of 23 reference questions. The figure check cannot tell a real figure under

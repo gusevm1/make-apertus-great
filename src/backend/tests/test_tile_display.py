@@ -112,3 +112,13 @@ async def test_accounts_keep_their_order_unless_the_tile_sorts_them(
     assert len(up) == 2
     assert up == sorted(up)
     assert down == sorted(down, reverse=True)
+
+
+def test_a_change_to_the_same_arguments_changes_nothing() -> None:
+    from app.features.boards.tools import changes_nothing
+
+    args = {"account_ids": ["ACC-TAX", "ACC-RES"]}
+    assert changes_nothing(args=args, changes={"account_ids": ["ACC-TAX", "ACC-RES"]})
+    assert changes_nothing(args=args, changes={"order": None})
+    assert not changes_nothing(args=args, changes={"order": "largest_first"})
+    assert not changes_nothing(args=args, changes={"account_ids": ["ACC-TAX"]})

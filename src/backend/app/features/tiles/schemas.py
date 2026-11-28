@@ -242,6 +242,7 @@ class NetWorthArgs(Args):
         default=False, description="Whether pillar 3a counts. It is tied up, so usually not."
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class WorthPart(BaseModel):
@@ -255,6 +256,7 @@ class NetWorthPayload(Payload):
     template: Literal["net_worth"] = "net_worth"
     parts: list[WorthPart]
     includes_pension: bool
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- monthly_spending: spending per month as bars ---------------------------------------------
@@ -313,6 +315,7 @@ class IncomeAndSpendingPayload(Payload):
 
 class SecuritiesArgs(Args):
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class AllocationPart(BaseModel):
@@ -326,6 +329,7 @@ class SecuritiesPayload(Payload):
     invested_chf: Chf
     allocation: list[AllocationPart]
     positions: int
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- regular_payments: a few named payees the customer pays every month ----------------------
@@ -338,6 +342,7 @@ class RegularPaymentsArgs(Args):
         description="Payees as the upcoming payments name them, such as Fitnesspark, Swisscom.",
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class RegularPaymentRow(BaseModel):
@@ -351,6 +356,7 @@ class RegularPaymentsPayload(Payload):
 
     template: Literal["regular_payments"] = "regular_payments"
     rows: list[RegularPaymentRow]
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- pillar_3a: paid in this year against the year's maximum ----------------------------------
@@ -392,6 +398,7 @@ class AccountBalancesArgs(Args):
         min_length=1, max_length=6, description="Account ids, such as ACC-TAX, ACC-RES."
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class AccountRow(BaseModel):
@@ -404,6 +411,7 @@ class AccountRow(BaseModel):
 class AccountBalancesPayload(Payload):
     template: Literal["account_balances"] = "account_balances"
     rows: list[AccountRow]
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- mortgage: the loans, their interest and what runs out next -------------------------------
