@@ -134,4 +134,9 @@
     grid-column: auto !important;
     grid-row: auto !important;
   }
+
+  /* Drop cells need drag and drop, which touch screens don't fire. */
+  .emptyCell {
+    display: none;
+  }
 }
