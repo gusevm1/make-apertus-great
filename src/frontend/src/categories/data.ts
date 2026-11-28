@@ -180,7 +180,11 @@ function decisionOf(
           : worst,
       rows[0].category_certainty,
     ),
-    options: alternative === null ? [category] : [category, alternative],
+    // Until a run has given old rows a second choice, the server's own fallback stands in.
+    options: [
+      category,
+      alternative ?? (category === "other" ? "shopping" : "other"),
+    ],
   };
 }
 

@@ -75,15 +75,16 @@ async def _rejudge(api: httpx2.AsyncClient, monkeypatch: pytest.MonkeyPatch) -> 
         await wait_for_runs()
 
 
-async def test_the_second_choice_is_stored_unless_it_is_the_same_or_unknown(
+async def test_an_unsure_answer_always_has_a_second_choice(
     lukas: httpx2.AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     await _categorise_only(api=lukas, monkeypatch=monkeypatch)
 
     tags = await _tags(api=lukas)
     assert tags["BK-1"]["category_alternative"] == "shopping"
-    assert tags["BK-2"]["category_alternative"] is None
-    assert tags["BK-3"]["category_alternative"] is None
+    # Apertus's second choice is the same category, or unknown: unsure rows get "other".
+    assert tags["BK-2"]["category_alternative"] == "other"
+    assert tags["BK-3"]["category_alternative"] == "other"
     assert tags["CTX-1"]["category_alternative"] == "leisure_travel"
 
 
