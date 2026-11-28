@@ -354,6 +354,8 @@ async def get_turn(
             changes = nested
         if not changes:
             raise BadRequestError(PROMPTS["change_tile_needs"])
+        if changes_nothing(args=tile.args, changes=changes):
+            raise BadRequestError(PROMPTS["change_tile_same"])
         # Changed in place: a tile on the e-banking dashboard embeds it by its id.
         try:
             _, payload = await service.change_tile(
@@ -645,3 +647,9 @@ def _same_args(first: dict[str, Any], second: dict[str, Any]) -> bool:
         return {key: value for key, value in args.items() if value is not None}
 
     return present(args=first) == present(args=second)
+
+
+def changes_nothing(args: dict, changes: dict) -> bool:
+    """Whether the changes leave the tile's stored arguments as they are."""
+    merged = {name: value for name, value in {**args, **changes}.items() if value is not None}
+    return merged == args

@@ -155,6 +155,7 @@ change_tile: >-
   Changes what one tile of the open board shows, such as {"tile": "T2", "months": 12}: the
   arguments of its template that change sit beside "tile", the others stay. The tile keeps its
   place and its title. Does not add, rename or move a tile.
+change_tile_same: The tile shows exactly this already, so nothing changed. A change its template has no argument for cannot be made.
 change_tile_needs: 'Send the arguments that change beside "tile", such as {"tile": "T2", "months": 12}.'
 rename_tile: Gives one tile of the open board a new title. Does not change what the tile shows and does not rename the board.
 rename_tile_title: The new title, short, without figures.
