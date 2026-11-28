@@ -107,7 +107,8 @@ class TransactionTagService:
         redo = {
             (tag.row_source, tag.row_id)
             for tag in stored
-            if scope == "unconfirmed" and tag.category_set_by == "model"
+            if tag.category_set_by == "model"
+            and (scope == "unconfirmed" or _lacks_second_choice(tag=tag))
         }
         rejudged = [row for row in spending if (row.source, row.id) in redo]
 
@@ -190,11 +191,10 @@ class TransactionTagService:
                 for row, answer, model in answered
             ]
             # A row judged again replaces its earlier answer; a new one never replaces a tag.
-            tagged_by_model += await (
-                self.tags.replace_model_categories(values=values)
-                if scope == "unconfirmed"
-                else self.tags.create_many(values=values)
-            )
+            again = [value for value in values if (value["row_source"], value["row_id"]) in redo]
+            new = [value for value in values if (value["row_source"], value["row_id"]) not in redo]
+            tagged_by_model += await self.tags.replace_model_categories(values=again)
+            tagged_by_model += await self.tags.create_many(values=new)
         if batches and failed_batches == len(batches):
             raise UpstreamError("Apertus categorised no batch")
         return Categorisation(
@@ -300,7 +300,7 @@ class TransactionTagService:
             alternative = (
                 answer.alternative
                 if answer.alternative in categories and answer.alternative != answer.category
-                else None
+                else _fallback_choice(category=answer.category, certainty=certainty)
             )
             answers.setdefault(
                 answer.ref,
@@ -339,6 +339,22 @@ def _model_values(
         "category_certainty": answer.certainty,
         "category_alternative": answer.alternative,
     }
+
+
+def _fallback_choice(category: str, certainty: str | None) -> str | None:
+    """A second choice for an unsure answer without one, so the customer can always pick of two."""
+    if certainty == "high":
+        return None
+    return "shopping" if category == "other" else "other"
+
+
+def _lacks_second_choice(tag: TransactionTag) -> bool:
+    """An unsure answer from before Apertus gave a second choice, or one it gave none for."""
+    return (
+        tag.category_certainty != "high"
+        and not tag.category_confirmed
+        and tag.category_alternative is None
+    )
 
 
 def _same_bookings(rows: list[LedgerRow]) -> list[list[LedgerRow]]:

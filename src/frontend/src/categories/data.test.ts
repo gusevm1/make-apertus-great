@@ -43,7 +43,8 @@ describe("decisionsOf", () => {
       certainty: "low",
     });
     expect(decisions[0].rows).toHaveLength(2);
-    expect(decisions[1].options).toEqual(["groceries"]);
+    // No second choice from Apertus: "other" stands in, so there are always two.
+    expect(decisions[1].options).toEqual(["groceries", "other"]);
   });
 
   it("asks per booking when a payee's bookings rightly differ", () => {
