@@ -50,7 +50,7 @@ export function CategorizationView({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [run, setRun] = useState<CategorisationRun | null>(null);
-  const [view, setView] = useState<"decide" | "overview">("decide");
+  const [view, setView] = useState<"decide" | "overview">("overview");
   const [layout, setLayout] = useState<Layout>(storedLayout);
   const [busyId, setBusyId] = useState<string | null>(null);
   // Counts failed looks at the run, so a failed one schedules the next.
@@ -275,23 +275,26 @@ export function CategorizationView({
             teaches it for your next bookings.
           </p>
         </div>
-        <div className="mode" role="group" aria-label="What to show">
-          <button
-            type="button"
-            aria-pressed={view === "decide"}
-            onClick={() => setView("decide")}
-          >
-            To decide ({decisions.length})
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === "overview"}
-            onClick={() => setView("overview")}
-          >
-            Overview
-          </button>
-        </div>
       </header>
+      <div className="cat-tabs" role="group" aria-label="What to show">
+        <button
+          type="button"
+          aria-pressed={view === "overview"}
+          onClick={() => setView("overview")}
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          aria-pressed={view === "decide"}
+          onClick={() => setView("decide")}
+        >
+          To decide
+          {decisions.length > 0 && (
+            <span className="cat-tab-count num">{decisions.length}</span>
+          )}
+        </button>
+      </div>
 
       {going && run !== null && (
         <div className="cat-banner cat-progress" aria-live="polite">
