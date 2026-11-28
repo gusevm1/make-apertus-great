@@ -72,3 +72,23 @@ async def test_a_message_keeps_the_tile_it_asked_about(client: httpx2.AsyncClien
     assert asked.status_code == 201, asked.text
     questions = [m for m in (await client.get(f"{url}/messages")).json() if m["role"] == "user"]
     assert [question["tile"] for question in questions] == [tile, None]
+
+
+async def test_payments_due_soon_come_by_date_unless_the_tile_sorts_them_by_amount(
+    client: httpx2.AsyncClient,
+) -> None:
+    by_date = (await _create(client=client, template="due_soon", args={"days": 90})).json()
+    largest = (
+        await _create(
+            client=client, template="due_soon", args={"days": 90, "order": "largest_first"}
+        )
+    ).json()
+
+    dates = [row["due"] for row in by_date["payload"]["rows"]]
+    amounts = [float(row["amount_chf"]) for row in largest["payload"]["rows"]]
+    assert len(dates) > 1
+    assert dates == sorted(dates)
+    assert amounts == sorted(amounts, reverse=True)
+    assert {row["id"] for row in largest["payload"]["rows"]} == {
+        row["id"] for row in by_date["payload"]["rows"]
+    }

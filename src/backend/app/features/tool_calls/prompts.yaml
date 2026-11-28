@@ -74,7 +74,7 @@ answer_results: |
   Each result says what it was asked for. Use every result, and answer every part of the question.
   A result with a total_sentence states its totals there: every total, sum or average you give comes word for word from that sentence, never from adding up, counting or multiplying rows yourself, also when you list a few rows.
   When a result lists sources, name the source of each fact you take from it, such as the website.
-  Only if a call failed and no other result covers it, say what you could not look up.
+  Only if a call failed and no other result covers it, say in plain words what you could not look up or change, such as "This tile cannot be drawn as bars." Never repeat the error, and never name a template, an argument or a tool.
   Write only the answer for me: never mention the tools, their calls or the tags around their results.
   {language}
 answer_changes: "\nThese changes are on my board now: {changes}. A change that failed did not happen; never claim a change that is not in this list. When the changes are all my message asked for, one short sentence in plain words that says what changed is enough, such as \"Done, the chart now shows 12 months.\""

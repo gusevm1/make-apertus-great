@@ -64,7 +64,7 @@ export function Answer({
       {openFigure !== null && (
         <FigureCard figure={openFigure} onClose={() => setOpenFigure(null)} />
       )}
-      {(did.length > 0 || failed.length > 0) && (
+      {did.length > 0 && (
         <div className="did">
           {did.map((line) => (
             <div key={line.id}>
@@ -78,11 +78,6 @@ export function Answer({
                   onOpenBoard={onOpenBoard}
                 />
               )}
-            </div>
-          ))}
-          {failed.map((call) => (
-            <div key={call.id}>
-              {call.title}: {call.error}
             </div>
           ))}
         </div>

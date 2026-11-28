@@ -60,6 +60,8 @@ guide: |
     change_tile {{"tile": "T2", "months": 12}}.
   - "Show it in ascending order." with the merchant_spending tile T1 selected: change_tile
     {{"tile": "T1", "order": "smallest_first"}}.
+  - "Sort it in descending order." with the due_soon tile T3 selected: change_tile
+    {{"tile": "T3", "order": "largest_first"}}.
   - "I want a donut chart instead." with the merchant_spending tile T1 selected: change_tile
     {{"tile": "T1", "view": "donut"}}.
   - "I want a donut chart instead." or "Make it purple." with the monthly_spending tile T2
@@ -111,7 +113,7 @@ guide: |
 catalogue: |
   - payday_balance: what is left on an account the day before the next salary. Not a history. Args: account_id; expected_from (optional, a late income's counterparty).
   - bills_until_payday: every payment before the next salary, with the balance after each. Args: account_id.
-  - due_soon: the largest payments due in the next days, from all accounts. Not past spending. Args: days (14, 30, 60 or 90).
+  - due_soon: the largest payments due in the next days, from all accounts. Not past spending. Args: days (14, 30, 60 or 90), order (optional: largest_first or smallest_first by amount; without it by due date).
   - expected_income: one regular income and whether it arrived, month by month. Args: counterparty.
   - merchant_spending: what went to a few named shops in one period, as bars or a donut. Args: merchants (1 to 6 names as the bookings write them), period (this_month, last_month or last_3_months), order (optional: largest_first or smallest_first), view (optional: bars or donut).
   - monthly_spending: spending per month as bars or a line, optionally only at some payees. Not income. Args: months (3, 6 or 12), merchants (optional, up to 6 payee names), view (optional: bars or line).

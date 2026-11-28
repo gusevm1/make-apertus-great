@@ -47,7 +47,7 @@ def _meaning(payload: AnyPayload, today: date) -> str:
         case BillsUntilPaydayPayload():
             return _bills_until_payday(payload=payload, today=today)
         case DueSoonPayload():
-            first = payload.rows[0] if payload.rows else None
+            first = min(payload.rows, key=lambda row: row.due) if payload.rows else None
             text = (
                 f"{_count(count=payload.count, noun='payment')} of together "
                 f"{_chf(amount=payload.figure_chf)} fall due in the next {payload.days} days."
