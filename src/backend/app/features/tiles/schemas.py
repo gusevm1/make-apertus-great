@@ -125,12 +125,13 @@ class BillsUntilPaydayPayload(Payload):
 
 class DueSoonArgs(Args):
     days: Literal[14, 30, 60, 90] = 30
+    order: Literal["largest_first", "smallest_first"] | None = None
 
 
 class DueSoonPayload(Payload):
     template: Literal["due_soon"] = "due_soon"
     days: int
-    # The four largest, in order of their due date; `count` is all of them.
+    # The four largest, by due date unless `order` sorts them by amount; `count` is all of them.
     rows: list[BillRow]
     count: int
 

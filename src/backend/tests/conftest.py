@@ -239,6 +239,36 @@ PAYMENTS = [
         "currency": "CHF",
     },
 ]
+# Due in date order; the largest is not the first.
+UPCOMING = [
+    {
+        "due_date": "2026-11-30",
+        "debit_account_id": "ACC-PRIV",
+        "type": "standing_order",
+        "payee_name": "Swisscom (Schweiz) AG",
+        "amount_chf": 94.0,
+        "description": None,
+        "source_id": "SO-SWISSCOM",
+    },
+    {
+        "due_date": "2026-12-28",
+        "debit_account_id": "ACC-PRIV",
+        "type": "standing_order",
+        "payee_name": "Wohnbau Sihlfeld AG",
+        "amount_chf": 2800.0,
+        "description": None,
+        "source_id": "SO-RENT",
+    },
+    {
+        "due_date": "2027-01-15",
+        "debit_account_id": "ACC-PRIV",
+        "type": "standing_order",
+        "payee_name": "Steueramt Zürich",
+        "amount_chf": 1200.0,
+        "description": None,
+        "source_id": "PAY-TAX",
+    },
+]
 STANDING_ORDERS = [
     {
         "standing_order_id": "SO-RENT",
@@ -338,6 +368,9 @@ def fake_banking_client() -> BankingClient:
             return httpx2.Response(200, json={"items": listed, "total": len(listed)})
         if request.url.path == "/api/standing-orders":
             return httpx2.Response(200, json={"items": STANDING_ORDERS})
+        if request.url.path == "/api/upcoming-payments":
+            total = sum(item["amount_chf"] for item in UPCOMING)
+            return httpx2.Response(200, json={"items": UPCOMING, "total_chf": total})
         return httpx2.Response(404, json={"detail": "Not found"})
 
     fake_http = httpx2.AsyncClient(

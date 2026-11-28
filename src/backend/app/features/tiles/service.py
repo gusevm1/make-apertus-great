@@ -339,7 +339,11 @@ class TileService:
         if not payments:
             raise TileError(f"Nothing falls due in the next {args.days} days. Try a longer period.")
         by_size = sorted(range(len(payments)), key=lambda index: -payments[index]["amount_chf"])
-        listed = sorted(by_size[:DUE_SOON_LISTED])
+        listed = by_size[:DUE_SOON_LISTED]
+        if args.order is None:
+            listed = sorted(listed)
+        elif args.order == "smallest_first":
+            listed = listed[::-1]
         return DueSoonPayload(
             figure_chf=_chf(amount=upcoming["total_chf"]),
             source=_payments_source(payments=payments, label=f"All {len(payments)} payments"),
