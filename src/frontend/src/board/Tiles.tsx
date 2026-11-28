@@ -457,7 +457,14 @@ function MerchantSpending({
     <>
       <Figure amount={payload.figure_chf} isHero={isHero} isSmall={isSmall} />
       {payload.view === "donut" ? (
-        <ShopDonut payload={payload} />
+        <Donut
+          total={payload.figure_chf}
+          slices={payload.rows.map((row, index) => ({
+            label: row.merchant,
+            amount: row.amount_chf,
+            color: DONUT_COLORS[index % DONUT_COLORS.length],
+          }))}
+        />
       ) : (
         <div className="shops num">
           {payload.rows.map((row) => (
@@ -484,28 +491,33 @@ const DONUT_COLORS = [...ALLOCATION_COLORS, "var(--muted)"];
 // A circle of this radius is 100 long, so a share in percent is its stroke length.
 const DONUT_RADIUS = 15.9155;
 
-function ShopDonut({ payload }: { payload: MerchantSpendingPayload }) {
-  const total = payload.figure_chf;
-  const slices = payload.rows.map((row, index) => ({
-    ...row,
-    percent: total > 0 ? (row.amount_chf / total) * 100 : 0,
-    color: DONUT_COLORS[index % DONUT_COLORS.length],
+interface Slice {
+  label: string;
+  amount: number;
+  color: string;
+}
+
+/** Parts of a whole as a donut, with a legend of their amounts. */
+function Donut({ slices, total }: { slices: Slice[]; total: number }) {
+  const shares = slices.map((slice) => ({
+    ...slice,
+    percent: total > 0 ? (slice.amount / total) * 100 : 0,
   }));
-  const starts = slices.map((_, index) =>
-    slices.slice(0, index).reduce((sum, slice) => sum + slice.percent, 0),
+  const starts = shares.map((_, index) =>
+    shares.slice(0, index).reduce((sum, slice) => sum + slice.percent, 0),
   );
   return (
     <div className="donut num">
       <svg
         viewBox="0 0 42 42"
         role="img"
-        aria-label={slices
-          .map((slice) => `${slice.merchant} ${percent(slice.percent)}`)
+        aria-label={shares
+          .map((slice) => `${slice.label} ${percent(slice.percent)}`)
           .join(", ")}
       >
-        {slices.map((slice, index) => (
+        {shares.map((slice, index) => (
           <circle
-            key={slice.merchant}
+            key={slice.label}
             cx="21"
             cy="21"
             r={DONUT_RADIUS}
@@ -518,13 +530,13 @@ function ShopDonut({ payload }: { payload: MerchantSpendingPayload }) {
         ))}
       </svg>
       <div className="shops">
-        {slices.map((slice) => (
-          <div key={slice.merchant} className="shop">
+        {shares.map((slice) => (
+          <div key={slice.label} className="shop">
             <span>
               <i style={{ background: slice.color }} />
-              {slice.merchant}
+              {slice.label}
             </span>
-            <span className="v">{money(slice.amount_chf)}</span>
+            <span className="v">{money(slice.amount)}</span>
           </div>
         ))}
       </div>
@@ -596,26 +608,39 @@ function NetWorth({
   return (
     <>
       <Figure amount={total} isHero={isHero} isSmall={isSmall} />
-      <Split
-        parts={parts}
-        label={parts
-          .map(
-            (part) =>
-              `${percent(part.share * 100)} in ${PART_NAMES[part.group]}`,
-          )
-          .join(", ")}
-      />
-      <div className="legend num">
-        {parts.map((part) => (
-          <div key={part.group}>
-            <span>
-              <i style={{ background: part.color }} />
-              {PART_NAMES[part.group]}
-            </span>
-            <b>{money(part.value_chf)}</b>
+      {payload.view === "donut" ? (
+        <Donut
+          total={total}
+          slices={parts.map((part) => ({
+            label: PART_NAMES[part.group],
+            amount: part.value_chf,
+            color: part.color,
+          }))}
+        />
+      ) : (
+        <>
+          <Split
+            parts={parts}
+            label={parts
+              .map(
+                (part) =>
+                  `${percent(part.share * 100)} in ${PART_NAMES[part.group]}`,
+              )
+              .join(", ")}
+          />
+          <div className="legend num">
+            {parts.map((part) => (
+              <div key={part.group}>
+                <span>
+                  <i style={{ background: part.color }} />
+                  {PART_NAMES[part.group]}
+                </span>
+                <b>{money(part.value_chf)}</b>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
       <SourceLink source={payload.source} onSource={onSource} />
     </>
   );
@@ -635,20 +660,33 @@ function Securities({
   return (
     <>
       <Figure amount={payload.figure_chf} isHero={isHero} isSmall={isSmall} />
-      <Split
-        parts={parts}
-        label={parts
-          .map((part) => `${percent(part.weight_pct)} ${part.label}`)
-          .join(", ")}
-      />
-      <div className="key num">
-        {parts.map((part) => (
-          <span key={part.label}>
-            <i style={{ background: part.color }} />
-            {part.label} {percent(part.weight_pct)}
-          </span>
-        ))}
-      </div>
+      {payload.view === "donut" ? (
+        <Donut
+          total={payload.figure_chf}
+          slices={parts.map((part) => ({
+            label: part.label,
+            amount: part.value_chf,
+            color: part.color,
+          }))}
+        />
+      ) : (
+        <>
+          <Split
+            parts={parts}
+            label={parts
+              .map((part) => `${percent(part.weight_pct)} ${part.label}`)
+              .join(", ")}
+          />
+          <div className="key num">
+            {parts.map((part) => (
+              <span key={part.label}>
+                <i style={{ background: part.color }} />
+                {part.label} {percent(part.weight_pct)}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
       <SourceLink source={payload.source} onSource={onSource} />
     </>
   );

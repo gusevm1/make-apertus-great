@@ -209,6 +209,9 @@ class TileService:
                 reverse=order == "largest_first",
             )
             payload = payload.model_copy(update={field: rows})
+        view = getattr(validated, "view", None)
+        if view is not None and "view" in type(payload).model_fields:
+            payload = payload.model_copy(update={"view": view})
         return payload
 
     def default_title(self, payload: AnyPayload) -> str:

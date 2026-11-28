@@ -242,6 +242,7 @@ class NetWorthArgs(Args):
         default=False, description="Whether pillar 3a counts. It is tied up, so usually not."
     )
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class WorthPart(BaseModel):
@@ -255,6 +256,7 @@ class NetWorthPayload(Payload):
     template: Literal["net_worth"] = "net_worth"
     parts: list[WorthPart]
     includes_pension: bool
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- monthly_spending: spending per month as bars ---------------------------------------------
@@ -313,6 +315,7 @@ class IncomeAndSpendingPayload(Payload):
 
 class SecuritiesArgs(Args):
     order: Order | None = None
+    view: Literal["bars", "donut"] | None = None
 
 
 class AllocationPart(BaseModel):
@@ -326,6 +329,7 @@ class SecuritiesPayload(Payload):
     invested_chf: Chf
     allocation: list[AllocationPart]
     positions: int
+    view: Literal["bars", "donut"] = "bars"
 
 
 # --- regular_payments: a few named payees the customer pays every month ----------------------
