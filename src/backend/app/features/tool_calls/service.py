@@ -25,6 +25,7 @@ from app.core.streaming import (
 from app.core.tools import SheetLine, Tool, Turn, TurnResult, TurnScope
 from app.features.tool_calls.confirmations import Confirmations
 from app.features.tool_calls.prompts import (
+    BOARD_CHANGES,
     ToolRound,
     answer_prompt,
     dated_prompt,
@@ -64,8 +65,10 @@ FALLBACK_REASON = "the question"
 FALLBACK_MODEL = "server"
 # ponytail: board edits by name; their summaries under the answer say it all, so no answer is
 # written. A Tool flag once a second feature has such tools.
-SILENT_EDITS = {"rename_tile", "move_tile", "remove_tile", "change_tile", "rename_board"}
+SILENT_EDITS = BOARD_CHANGES - {"add_tile", "create_board"}
 EDIT_DONE = "Done."
+# Fixed, so a weak answer can neither claim the change nor quote the error meant for the model.
+EDIT_FAILED = "This tile cannot be shown that way, so I left it as it was."
 UNKNOWN_TOOL_ICON = "circle-help"
 TOOL_FAILED = "The tool failed."
 NOT_ALLOWED = "The customer has not allowed this call. Continue without it."
@@ -163,6 +166,9 @@ class ToolCallService:
         if _is_silent_edit(calls=calls):
             model = _decision_model(calls=calls)
             return EDIT_DONE, self._provenance(model=model, started=started, calls=calls)
+        if _is_failed_edit(calls=calls):
+            model = _decision_model(calls=calls)
+            return EDIT_FAILED, self._provenance(model=model, started=started, calls=calls)
         # Streamed, so the timeout counts the wait per chunk, not the whole answer.
         stream = self.apertus.stream_chat(
             messages=answer_prompt(
@@ -221,6 +227,13 @@ class ToolCallService:
                 model=_decision_model(calls=calls), started=started, calls=calls
             )
             yield DoneEvent(result=(EDIT_DONE, provenance))
+            return
+        if _is_failed_edit(calls=calls):
+            yield TokenEvent(text=EDIT_FAILED)
+            provenance = self._provenance(
+                model=_decision_model(calls=calls), started=started, calls=calls
+            )
+            yield DoneEvent(result=(EDIT_FAILED, provenance))
             return
         stream = self.apertus.stream_chat(
             messages=answer_prompt(
@@ -661,6 +674,12 @@ def _question(messages: list[LLMMessage], context: str) -> str:
 def _is_silent_edit(calls: list[ToolCall]) -> bool:
     return bool(calls) and all(
         call.tool_name in SILENT_EDITS and call.error is None for call in calls
+    )
+
+
+def _is_failed_edit(calls: list[ToolCall]) -> bool:
+    return bool(calls) and all(
+        call.tool_name == "change_tile" and call.error is not None for call in calls
     )
 
 

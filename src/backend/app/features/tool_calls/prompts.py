@@ -91,6 +91,18 @@ def scoped_decision_prompt(
     return prompt
 
 
+# The board tools; a failed one changed nothing, which the answer must not claim otherwise.
+BOARD_CHANGES = {
+    "add_tile",
+    "change_tile",
+    "rename_tile",
+    "move_tile",
+    "remove_tile",
+    "rename_board",
+    "create_board",
+}
+
+
 def answer_prompt(
     messages: list[LLMMessage], calls: list[ToolCall], tools: list[Tool[Any]], scoped: bool = False
 ) -> list[LLMMessage]:
@@ -121,6 +133,8 @@ def answer_prompt(
     ]
     if changes:
         content += PROMPTS["answer_changes"].format(changes="; ".join(changes))
+    elif any(call.error is not None and call.tool_name in BOARD_CHANGES for call in calls):
+        content += PROMPTS["answer_no_changes"]
     if scoped:
         content += "\n" + PROMPTS["answer_board"]
     return [*messages, {"role": "user", "content": content}]

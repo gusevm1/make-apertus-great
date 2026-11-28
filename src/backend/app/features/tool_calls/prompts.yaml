@@ -78,6 +78,7 @@ answer_results: |
   Write only the answer for me: never mention the tools, their calls or the tags around their results.
   {language}
 answer_changes: "\nThese changes are on my board now: {changes}. A change that failed did not happen; never claim a change that is not in this list. When the changes are all my message asked for, one short sentence in plain words that says what changed is enough, such as \"Done, the chart now shows 12 months.\""
+answer_no_changes: "\nNothing on my board changed: the change you tried failed. Never say that you made, drew, sorted or changed anything. Say in one plain sentence what this tile cannot show, and nothing more about it."
 answer_board: >-
   I read your answer beside my board, so keep it short: one or two short paragraphs, with an
   empty line between them, at most four sentences, plain words, no list and no heading. Answer
