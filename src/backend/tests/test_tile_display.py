@@ -1,4 +1,10 @@
+from uuid import UUID, uuid4
+
 import httpx2
+
+from app.core.tools import TurnScope
+from app.features.boards.dependencies import BoardTurns, get_board_turns
+from app.main import app
 
 SHOPS = {"merchants": ["Migros", "Wohnbau"], "period": "last_month"}
 
@@ -39,3 +45,30 @@ async def test_a_view_the_template_cannot_draw_is_refused(client: httpx2.AsyncCl
     assert line.json()["payload"]["view"] == "line"
     assert donut.status_code == 400
     assert due.status_code == 400
+
+
+async def test_a_message_keeps_the_tile_it_asked_about(client: httpx2.AsyncClient) -> None:
+    tile = {"id": str(uuid4()), "title": "Spending per month"}
+
+    def board_turns() -> BoardTurns:
+        async def board_turn(board_id: UUID | None, tile_id: UUID | None) -> TurnScope | None:
+            return TurnScope(context="", guide="", tools=[], tile=None if tile_id is None else tile)
+
+        return board_turn
+
+    app.dependency_overrides[get_board_turns] = board_turns
+    url = f"/api/conversations/{(await client.post('/api/conversations', json={})).json()['id']}"
+    board_id = str(uuid4())
+
+    try:
+        asked = await client.post(
+            f"{url}/messages",
+            json={"content": "Make it a line.", "board_id": board_id, "tile_id": tile["id"]},
+        )
+        await client.post(f"{url}/messages", json={"content": "Thanks.", "board_id": board_id})
+    finally:
+        del app.dependency_overrides[get_board_turns]
+
+    assert asked.status_code == 201, asked.text
+    questions = [m for m in (await client.get(f"{url}/messages")).json() if m["role"] == "user"]
+    assert [question["tile"] for question in questions] == [tile, None]

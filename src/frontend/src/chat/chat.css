@@ -711,6 +711,10 @@
   font-size: 12px;
   font-weight: 500;
 }
+.tr-chat .turn .about {
+  align-self: flex-end;
+  padding: 2px 8px;
+}
 .tr-chat .about button {
   border: 0;
   background: transparent;

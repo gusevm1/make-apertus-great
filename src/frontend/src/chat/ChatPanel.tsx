@@ -5,6 +5,7 @@ import {
   json,
   type RequestError,
   requestErrorOf,
+  type TileRef,
   type ToolCall,
 } from "../api";
 import { Confirmation } from "../Confirmation";
@@ -40,7 +41,7 @@ export interface ChatPanelProps {
   newChatBoardId: string | null;
   /** How the open board was built; null for the page chat and for a board started empty. */
   plan: BoardPlan | null;
-  tile: { id: string; title: string } | null;
+  tile: TileRef | null;
   isBoardShown: boolean;
   onToggleBoard: () => void;
   onClose: () => void;
@@ -77,7 +78,12 @@ interface Loaded {
 }
 
 type Failed =
-  | { name: "ask"; content: string; documents: DocumentRef[] }
+  | {
+      name: "ask";
+      content: string;
+      documents: DocumentRef[];
+      tile: TileRef | null;
+    }
   | { name: "upload"; file: File };
 
 // Within this many pixels of the end, the chat counts as scrolled to the end.
@@ -121,6 +127,7 @@ function ChatInner({
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState<string | null>(null);
   const [pendingDocuments, setPendingDocuments] = useState<DocumentRef[]>([]);
+  const [pendingTile, setPendingTile] = useState<TileRef | null>(null);
   const [attached, setAttached] = useState<DocumentRef[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [failed, setFailed] = useState<{
@@ -224,15 +231,18 @@ function ChatInner({
     lastScrollTop.current = element.scrollTop;
   }
 
-  async function ask(content: string) {
+  async function ask(content: string, askedTile: TileRef | null = tile) {
     if (content === "" || activeId === null || stream.status === "streaming")
       return;
     const documents = attached;
     isFollowing.current = true;
     setQuestion("");
     setAttached([]);
+    // The tile goes with this message only, like a document.
+    onClearTile();
     setPending(content);
     setPendingDocuments(documents);
+    setPendingTile(askedTile);
     setFailed(null);
     try {
       const path = `/api/conversations/${activeId}`;
@@ -241,7 +251,7 @@ function ChatInner({
         document_ids: documents.map((document) => document.id),
         page: pageOf(context),
         ...(board !== null ? { board_id: board.id } : {}),
-        ...(tile !== null ? { tile_id: tile.id } : {}),
+        ...(askedTile !== null ? { tile_id: askedTile.id } : {}),
       });
       // The reply is stored. A failed reload only costs the extras, never a second send.
       try {
@@ -266,7 +276,7 @@ function ChatInner({
       setAttached((current) => (current.length === 0 ? documents : current));
       setFailed({
         error: requestErrorOf(error),
-        action: { name: "ask", content, documents },
+        action: { name: "ask", content, documents, tile: askedTile },
       });
     } finally {
       setPending(null);
@@ -358,7 +368,8 @@ function ChatInner({
 
   function retry() {
     if (failed === null) return voice.retry();
-    if (failed.action.name === "ask") void ask(failed.action.content);
+    if (failed.action.name === "ask")
+      void ask(failed.action.content, failed.action.tile);
     else void upload(failed.action.file);
   }
 
@@ -438,6 +449,7 @@ function ChatInner({
               key={message.id}
               text={message.content}
               documents={message.documents}
+              tile={message.tile}
             />
           ) : (
             <Answer
@@ -456,7 +468,11 @@ function ChatInner({
         )}
       {isStreaming && (
         <>
-          <Turn text={pending} documents={pendingDocuments} />
+          <Turn
+            text={pending}
+            documents={pendingDocuments}
+            tile={pendingTile}
+          />
           <div className="bot">
             {isDebugMode && stream.toolCalls.length > 0 && (
               <AnswerTrace calls={stream.toolCalls} provenance={null} isLive />
@@ -474,6 +490,7 @@ function ChatInner({
         <Turn
           text={failedQuestion.content}
           documents={failedQuestion.documents}
+          tile={failedQuestion.tile}
         />
       )}
       {failure !== null && (
@@ -718,10 +735,19 @@ function History({
   );
 }
 
-/** The customer's message, with the documents sent along as file cards. */
-function Turn({ text, documents }: { text: string; documents: DocumentRef[] }) {
+/** The customer's message, with the documents and the tile sent along. */
+function Turn({
+  text,
+  documents,
+  tile,
+}: {
+  text: string;
+  documents: DocumentRef[];
+  tile: TileRef | null;
+}) {
   return (
     <div className="turn">
+      {tile !== null && <span className="about">{tile.title}</span>}
       {documents.map((document) => (
         <div key={document.id} className="file">
           <span className="pdf">{extensionOf(document.name)}</span>

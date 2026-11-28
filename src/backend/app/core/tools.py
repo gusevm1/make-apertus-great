@@ -69,3 +69,5 @@ class TurnScope:
     # The calls, as (tool, arguments), the server makes for a question when the decision made
     # none and needs no look-up, so the tiles that answer it reach the answer.
     fallback: Callable[[str], list[tuple[str, dict[str, Any]]]] | None = None
+    # The tile the customer asked about, kept on their message as {"id", "title"}.
+    tile: dict[str, str] | None = None
