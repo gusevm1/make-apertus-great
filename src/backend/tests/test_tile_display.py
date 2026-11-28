@@ -92,3 +92,23 @@ async def test_payments_due_soon_come_by_date_unless_the_tile_sorts_them_by_amou
     assert {row["id"] for row in largest["payload"]["rows"]} == {
         row["id"] for row in by_date["payload"]["rows"]
     }
+
+
+async def test_accounts_keep_their_order_unless_the_tile_sorts_them(
+    client: httpx2.AsyncClient,
+) -> None:
+    args = {"account_ids": ["ACC-PRIV", "ACC-TAX"]}
+    plain = await _create(client=client, template="account_balances", args=args)
+    smallest = await _create(
+        client=client, template="account_balances", args={**args, "order": "smallest_first"}
+    )
+    largest = await _create(
+        client=client, template="account_balances", args={**args, "order": "largest_first"}
+    )
+
+    assert plain.status_code == 201, plain.text
+    up = [float(row["balance_chf"]) for row in smallest.json()["payload"]["rows"]]
+    down = [float(row["balance_chf"]) for row in largest.json()["payload"]["rows"]]
+    assert len(up) == 2
+    assert up == sorted(up)
+    assert down == sorted(down, reverse=True)

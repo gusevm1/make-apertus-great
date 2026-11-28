@@ -166,6 +166,16 @@ class Income(NamedTuple):
     rows: list[LedgerRow]
 
 
+# The list a tile's `order` sorts, and the amount it sorts by; due_soon and merchant_spending
+# sort in their own resolvers.
+SORTED_LISTS = {
+    "account_balances": ("rows", "balance_chf"),
+    "regular_payments": ("rows", "amount_chf"),
+    "securities": ("allocation", "value_chf"),
+    "net_worth": ("parts", "value_chf"),
+}
+
+
 class TileService:
     def __init__(self, ledger: LedgerService, recurring: RecurringPaymentService) -> None:
         self.ledger = ledger
@@ -189,7 +199,17 @@ class TileService:
         """Compute a tile from the banking API as it is now; TileError when it shows nothing."""
         validated = self.validate_args(template=template, args=args)
         resolver: Callable[..., Awaitable[AnyPayload]] = getattr(self, f"_{template}")
-        return await resolver(args=validated, token=token, today=today)
+        payload = await resolver(args=validated, token=token, today=today)
+        order = getattr(validated, "order", None)
+        if order is not None and template in SORTED_LISTS:
+            field, amount = SORTED_LISTS[template]
+            rows = sorted(
+                getattr(payload, field),
+                key=lambda row: getattr(row, amount),
+                reverse=order == "largest_first",
+            )
+            payload = payload.model_copy(update={field: rows})
+        return payload
 
     def default_title(self, payload: AnyPayload) -> str:
         """The title a tile gets when nobody wrote one, such as "Left on 23.12."."""

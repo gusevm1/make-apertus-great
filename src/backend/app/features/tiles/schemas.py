@@ -23,6 +23,9 @@ class Args(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+Order = Literal["largest_first", "smallest_first"]
+
+
 class SourceRow(BaseModel):
     # A booking id, a payment's source id, an account id, an ISIN or a document id.
     id: str
@@ -125,7 +128,7 @@ class BillsUntilPaydayPayload(Payload):
 
 class DueSoonArgs(Args):
     days: Literal[14, 30, 60, 90] = 30
-    order: Literal["largest_first", "smallest_first"] | None = None
+    order: Order | None = None
 
 
 class DueSoonPayload(Payload):
@@ -173,7 +176,7 @@ class MerchantSpendingArgs(Args):
         description="Merchants as the bookings name them, such as Lidl, Aldi, Migros.",
     )
     period: Literal["this_month", "last_month", "last_3_months"] = "this_month"
-    order: Literal["largest_first", "smallest_first"] | None = None
+    order: Order | None = None
     view: Literal["bars", "donut"] | None = None
 
 
@@ -238,6 +241,7 @@ class NetWorthArgs(Args):
     include_pension: bool = Field(
         default=False, description="Whether pillar 3a counts. It is tied up, so usually not."
     )
+    order: Order | None = None
 
 
 class WorthPart(BaseModel):
@@ -308,7 +312,7 @@ class IncomeAndSpendingPayload(Payload):
 
 
 class SecuritiesArgs(Args):
-    pass
+    order: Order | None = None
 
 
 class AllocationPart(BaseModel):
@@ -333,6 +337,7 @@ class RegularPaymentsArgs(Args):
         max_length=8,
         description="Payees as the upcoming payments name them, such as Fitnesspark, Swisscom.",
     )
+    order: Order | None = None
 
 
 class RegularPaymentRow(BaseModel):
@@ -386,6 +391,7 @@ class AccountBalancesArgs(Args):
     account_ids: list[str] = Field(
         min_length=1, max_length=6, description="Account ids, such as ACC-TAX, ACC-RES."
     )
+    order: Order | None = None
 
 
 class AccountRow(BaseModel):

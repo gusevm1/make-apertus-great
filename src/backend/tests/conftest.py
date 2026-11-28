@@ -153,6 +153,7 @@ ACCOUNTS = [
         "type": "current",
         "iban": "CH06 0888 8000 0044 1002 0",
         "current_balance_chf": 9716.33,
+        "purpose": None,
     },
     {
         "account_id": "ACC-TAX",
@@ -160,6 +161,7 @@ ACCOUNTS = [
         "type": "savings",
         "iban": "CH14 0888 8000 0044 1113 7",
         "current_balance_chf": 4638.04,
+        "purpose": None,
     },
 ]
 
