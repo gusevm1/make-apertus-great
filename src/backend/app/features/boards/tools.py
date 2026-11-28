@@ -513,6 +513,7 @@ async def get_turn(
         ),
         tools=tools,
         fallback=fallback,
+        tile=None if selected is None else {"id": str(selected.id), "title": selected.title},
     )
 
 

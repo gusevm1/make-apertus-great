@@ -33,3 +33,4 @@ class MessageORM(Base):
     documents: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, server_default=text("'[]'::jsonb")
     )
+    tile: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

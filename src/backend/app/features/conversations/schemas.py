@@ -51,6 +51,11 @@ class MessageDocument(BaseModel):
     name: str
 
 
+class MessageTile(BaseModel):
+    id: UUID
+    title: str
+
+
 class PageContext(BaseModel):
     title: str = Field(min_length=1, max_length=PAGE_TEXT_MAX_LENGTH)
     account_name: str | None = Field(default=None, max_length=PAGE_TEXT_MAX_LENGTH)
@@ -66,6 +71,7 @@ class Message(BaseModel):
     provenance: Provenance | None
     quotes: list[Quote]
     documents: list[MessageDocument]
+    tile: MessageTile | None = None
     created_at: datetime
 
 
@@ -87,4 +93,5 @@ class ResponseMessage(BaseModel):
     provenance: Provenance | None
     quotes: list[Quote]
     documents: list[MessageDocument]
+    tile: MessageTile | None
     created_at: datetime

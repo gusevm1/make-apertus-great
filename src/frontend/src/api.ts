@@ -3,11 +3,18 @@ export interface DocumentRef {
   name: string;
 }
 
+export interface TileRef {
+  id: string;
+  title: string;
+}
+
 export interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
   documents: DocumentRef[];
+  // The tile the customer asked about with this message.
+  tile: TileRef | null;
   provenance: {
     model: string;
     latency_ms: number;

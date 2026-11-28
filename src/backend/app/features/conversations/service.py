@@ -123,7 +123,7 @@ class ConversationService:
     ) -> Message:
         """Store the user's message and return the stored reply, which may have used tools."""
         history, documents = await self._add_user_message(
-            conversation_id=conversation_id, data=data, owner_id=owner_id
+            conversation_id=conversation_id, data=data, owner_id=owner_id, scope=scope
         )
         try:
             guardrail = await self.guardrails.check_message(
@@ -177,7 +177,7 @@ class ConversationService:
     ) -> AsyncIterator[StreamEvent[Message]]:
         """Like `create_message`, but yields the turn's events, then the stored reply."""
         history, documents = await self._add_user_message(
-            conversation_id=conversation_id, data=data, owner_id=owner_id
+            conversation_id=conversation_id, data=data, owner_id=owner_id, scope=scope
         )
         is_stored = False
         try:
@@ -256,6 +256,7 @@ class ConversationService:
         conversation_id: UUID,
         data: RequestMessageCreate,
         owner_id: UUID,
+        scope: TurnScope | None,
     ) -> tuple[list[Message], list[Document]]:
         """Store the message; returns the history ending with it, and its documents."""
         # Read first: the write's commit then leaves no transaction open across the LLM call.
@@ -275,6 +276,7 @@ class ConversationService:
                 MessageDocument(id=document.id, name=document.name).model_dump(mode="json")
                 for document in documents
             ],
+            tile=None if scope is None else scope.tile,
         )
         return [*history, message], documents
 
