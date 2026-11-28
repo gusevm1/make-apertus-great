@@ -4,7 +4,7 @@
 - **Challenge:** "TrustRoom", the customer's own AI space in e-banking
 - **Event:** On-site Zurich
 - **Team:** Make Apertus Great — Maxim Gusev, Pascal Bärtschi, Aysegül Barlas, Güneş Aydın, Wilke Grosche
-- **Demo:** `link to video`
+- **Demo:** https://youtu.be/OUUUBzDCJ2I
 
 ## 1. Summary
 
